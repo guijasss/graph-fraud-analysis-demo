@@ -1,118 +1,203 @@
-# Steel Logistics Fraud Graph Dataset
+# Memgraph Fraud Investigation Queries
 
-This project generates a realistic synthetic dataset for graph-based fraud detection in steel-mill delivery operations and loads it into Memgraph.
+These queries are written for the graph produced by [scripts/load_memgraph.py](/home/guijas/gui/dev/fraud-graph-detection/scripts/load_memgraph.py).
 
-The model includes:
+This version keeps only five investigations where graph analysis clearly outperforms SQL in readability and extensibility:
 
-- steel mills
-- suppliers
-- carriers
-- drivers
-- trucks
-- shipments / delivery orders
-- operational contacts
-- addresses
-- bank accounts
+- multi-entity reuse of the same driver
+- shared bank-account rings
+- shared contact reuse across operators
+- shared address rings
+- multi-resource fraud exposure components
 
-The generated fraud scenarios are intentionally graph-native, so they show up as suspicious connectivity patterns instead of only row-level outliers.
-
-## Fraud flags implemented
-
-- `DRIVER_SHARED_WITH_FRAUD_SUPPLIER`: a driver is authorized at multiple suppliers and at least one supplier is known fraudulent.
-- `BANK_ACCOUNT_SHARED_WITH_FRAUD_RING`: the same bank account is reused across suppliers and/or carriers, including a fraudulent supplier.
-- `CONTACT_REUSED_ACROSS_OPERATORS`: the same phone/email contact is shared across multiple supposedly independent operators.
-- `IMPOSSIBLE_TRAVEL_TIME`: the recorded route and timestamps imply unrealistic travel speed for heavy-haul steel logistics.
-- `OVERLAPPING_SHIPMENTS`: the same driver or truck appears on overlapping deliveries.
-- `NEW_SUPPLIER_HIGH_VALUE_SURGE`: a recently created supplier starts moving unusually high value in its first 30 days.
-- `RISKY_COMPONENT_EXPOSURE`: a graph connected-components pass finds entities inside the same shared-resource ring as a confirmed fraudulent supplier.
-
-## Why these flags
-
-These flags are grounded in common fraud and illicit-network indicators:
-
-- reuse of shared infrastructure such as phone numbers, bank accounts, or addresses across shell entities
-- exposure to known bad actors through tightly connected networks
-- abnormal transaction timing and operational impossibilities
-- high-volume activity shortly after entity creation
-
-For this domain, the model uses suppliers, carriers, and drivers connected through bank accounts, contacts, addresses, and delivery operations, which makes graph traversal and component analysis directly useful.
-
-## Usage
-
-Install dependencies:
-
-```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Generate the dataset:
+Load the graph first:
 
 ```bash
 python scripts/generate_dataset.py
-```
-
-The CSV files will be written into `data/generated/`.
-
-Run Memgraph with Docker Compose:
-
-```bash
-docker compose up -d
-```
-
-Load the generated data:
-
-```bash
 python scripts/load_memgraph.py
 ```
 
-Stop the stack:
+## Using Memgraph Lab graph view
 
-```bash
-docker compose down
-```
+Memgraph Lab renders a visual graph when the query returns nodes, relationships, or paths.
 
-Memgraph Lab will be available at `http://localhost:3000` and Bolt will be exposed on `localhost:7687`.
+- Use `RETURN p` when you `MATCH p=(...)`.
+- Use `RETURN p1, p2` when several matched paths together explain the dependency.
+- Avoid returning only strings and numbers if you want the graph canvas instead of a table.
 
-Investigation queries are documented in [docs/memgraph-fraud-queries.md](/home/guijas/gui/dev/fraud-graph-detection/docs/memgraph-fraud-queries.md).
+Each section includes:
 
-## Output files
+- a table query for summary and ranking
+- a graph query for dependency exploration
 
-- `steel_mills.csv`
-- `suppliers.csv`
-- `carriers.csv`
-- `drivers.csv`
-- `trucks.csv`
-- `addresses.csv`
-- `contacts.csv`
-- `bank_accounts.csv`
-- relationship CSVs for graph edges
-- `shipments.csv`
-- `fraud_flags.csv`
-- `manifest.csv`
+## 1. Drivers reused across suppliers where one supplier is fraudulent
 
-## Memgraph query examples
+This surfaces drivers connected to multiple suppliers, including at least one known fraudulent supplier.
 
-```cypher
-MATCH (f:FraudFlag)-[:FLAGS]->(n)
-RETURN f.flag_type, f.severity, labels(n)[0] AS entity_type,
-       coalesce(n.name, n.shipment_id, n.driver_id, n.carrier_id, n.supplier_id) AS entity
-ORDER BY f.severity DESC, f.flag_type;
-```
+### Why graph shines here
+
+The signal is relational rather than row-local: one driver is suspicious because of the shape of its neighborhood. SQL can aggregate an authorization bridge table, but it gets awkward once you want to keep the connected suppliers visible and continue exploring outward from the suspicious driver.
+
+### Table
 
 ```cypher
 MATCH (d:Driver)-[:AUTHORIZED_AT]->(s:Supplier)
 WITH d,
-     collect(DISTINCT s.supplier_id) AS suppliers,
+     collect(DISTINCT s.supplier_id) AS supplier_ids,
+     collect(DISTINCT s.name) AS supplier_names,
      sum(CASE WHEN s.is_fraudulent THEN 1 ELSE 0 END) AS fraud_supplier_count
-WHERE size(suppliers) > 1
+WHERE size(supplier_ids) > 1
   AND fraud_supplier_count > 0
-RETURN d.driver_id, suppliers;
+RETURN d.driver_id,
+       d.name,
+       supplier_ids,
+       supplier_names,
+       fraud_supplier_count
+ORDER BY fraud_supplier_count DESC, d.driver_id;
 ```
 
-## Notes
+### Graph
 
-- The dataset is synthetic but aims to feel plausible for Brazilian steel-mill road logistics.
-- The generator is deterministic via a fixed seed, so repeated runs stay stable unless you change the code.
-- The connected-components fraud exposure flag is computed inside the generator before loading the results into Memgraph.
+```cypher
+MATCH p=(d:Driver)-[:AUTHORIZED_AT]->(s:Supplier)
+WITH d,
+     collect(p) AS paths,
+     count(s) AS supplier_count,
+     sum(CASE WHEN s.is_fraudulent THEN 1 ELSE 0 END) AS fraud_supplier_count
+WHERE supplier_count > 1
+  AND fraud_supplier_count > 0
+UNWIND paths AS p
+RETURN p
+LIMIT 100;
+```
+
+## 2. Suppliers and carriers sharing a bank account with a fraudulent supplier
+
+Shared payment infrastructure is a strong fraud-ring indicator in this dataset.
+
+### Why graph shines here
+
+This is a shared-resource ring pattern. In SQL, the equivalent usually means repeated self-joins over bridge tables plus deduplication logic. The graph version keeps the resource and its attached entities explicit, which makes the suspicious dependency easy to inspect visually.
+
+### Table
+
+```cypher
+MATCH (bad:Supplier {is_fraudulent: true})-[:USES_BANK_ACCOUNT]->(b:BankAccount)<-[:USES_BANK_ACCOUNT]-(other)
+WHERE other <> bad
+RETURN b.bank_account_id,
+       collect(DISTINCT bad.supplier_id) AS fraudulent_suppliers,
+       collect(DISTINCT labels(other)[0] + ":" + coalesce(other.supplier_id, other.carrier_id, other.name)) AS linked_entities
+ORDER BY b.bank_account_id;
+```
+
+### Graph
+
+```cypher
+MATCH p=(bad:Supplier {is_fraudulent: true})-[:USES_BANK_ACCOUNT]->(b:BankAccount)<-[:USES_BANK_ACCOUNT]-(other)
+WHERE other <> bad
+RETURN p
+LIMIT 100;
+```
+
+## 3. Shared operational contacts reused across independent operators
+
+This helps spot shell-company style coordination through reused phone numbers or emails.
+
+### Why graph shines here
+
+The question is about a contact-centered neighborhood: which supposedly separate operators collapse onto the same contact node. SQL can group and rejoin this, but it is a poor fit for interactive expansion from one suspicious contact to the connected suppliers and carriers.
+
+### Table
+
+```cypher
+MATCH (c:Contact)<-[:HAS_CONTACT]-(n)
+WITH c,
+     collect(DISTINCT labels(n)[0] + ":" + coalesce(n.supplier_id, n.carrier_id, n.name)) AS linked_operators,
+     count(DISTINCT n) AS operator_count
+WHERE operator_count > 1
+RETURN c.contact_id,
+       c.phone,
+       c.email,
+       linked_operators,
+       operator_count
+ORDER BY operator_count DESC, c.contact_id;
+```
+
+### Graph
+
+```cypher
+MATCH p=(n)-[:HAS_CONTACT]->(c:Contact)
+WITH c, collect(p) AS paths, count(DISTINCT n) AS operator_count
+WHERE operator_count > 1
+UNWIND paths AS p
+RETURN p
+LIMIT 100;
+```
+
+## 4. Shared address rings involving fraudulent suppliers
+
+This catches suspicious co-location between entities that should appear independent.
+
+### Why graph shines here
+
+This is another shared-resource ring, but with operational geography instead of payment infrastructure. In SQL, each additional resource type usually requires another copy of the same self-join-heavy pattern. In the graph model, it is the same traversal shape with a different edge label.
+
+### Table
+
+```cypher
+MATCH (bad:Supplier {is_fraudulent: true})-[:LOCATED_AT]->(a:Address)<-[:LOCATED_AT]-(other)
+WHERE other <> bad
+RETURN a.address_id,
+       a.label,
+       a.city,
+       a.state,
+       collect(DISTINCT bad.supplier_id) AS fraudulent_suppliers,
+       collect(DISTINCT labels(other)[0] + ":" + coalesce(other.supplier_id, other.carrier_id, other.name)) AS co_located_entities
+ORDER BY a.address_id;
+```
+
+### Graph
+
+```cypher
+MATCH p=(bad:Supplier {is_fraudulent: true})-[:LOCATED_AT]->(a:Address)<-[:LOCATED_AT]-(other)
+WHERE other <> bad
+RETURN p
+LIMIT 100;
+```
+
+## 5. Multi-resource fraud exposure component around known bad suppliers
+
+This expands from a known fraudulent supplier through bank accounts, contacts, and addresses to the surrounding risk ring.
+
+### Why graph shines here
+
+This is the most graph-native investigation in the dataset. The query traverses through several relationship types and asks for the connected component around known bad actors. In SQL, the equivalent tends to become multiple bridge-table joins plus `UNION`s, and if you want to go deeper than one hop it often turns into a recursive CTE. In the graph, connectivity is the query.
+
+### Table
+
+```cypher
+MATCH (bad:Supplier {is_fraudulent: true})-[:USES_BANK_ACCOUNT|HAS_CONTACT|LOCATED_AT]-(resource)-[:USES_BANK_ACCOUNT|HAS_CONTACT|LOCATED_AT]-(neighbor)
+WHERE neighbor <> bad
+RETURN bad.supplier_id AS fraudulent_supplier,
+       labels(resource)[0] AS resource_type,
+       coalesce(resource.bank_account_id, resource.contact_id, resource.address_id) AS resource_id,
+       labels(neighbor)[0] AS neighbor_type,
+       coalesce(neighbor.supplier_id, neighbor.carrier_id, neighbor.name) AS neighbor_id_or_name
+ORDER BY fraudulent_supplier, resource_type, resource_id, neighbor_type;
+```
+
+### Graph
+
+```cypher
+MATCH p=(bad:Supplier {is_fraudulent: true})-[:USES_BANK_ACCOUNT|HAS_CONTACT|LOCATED_AT]-(resource)-[:USES_BANK_ACCOUNT|HAS_CONTACT|LOCATED_AT]-(neighbor)
+WHERE neighbor <> bad
+RETURN p
+LIMIT 100;
+```
+
+## Suggested workflow
+
+1. Start with query 5 to see the broadest risk ring around known fraudulent suppliers.
+2. Use queries 2 through 4 to understand which specific shared resources create that ring.
+3. Use query 1 to inspect people reused across suspicious suppliers.
+4. Switch from the table form to the graph form whenever you want to see the dependency structure directly in Memgraph Lab.
