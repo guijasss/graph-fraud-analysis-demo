@@ -1,0 +1,27 @@
+flag_id,flag_type,severity,entity_type,entity_id,description,evidence
+F0001,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D005,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S002', 'S004']"
+F0002,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D019,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S004', 'S006']"
+F0003,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D021,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S004', 'S017']"
+F0004,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D033,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S004', 'S006']"
+F0005,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D042,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S008', 'S013']"
+F0006,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D055,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S008', 'S013']"
+F0007,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D073,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S013', 'S014']"
+F0008,DRIVER_SHARED_WITH_FRAUD_SUPPLIER,high,Driver,D120,Driver is authorized at multiple suppliers including a confirmed fraudulent supplier.,"suppliers=['S002', 'S004']"
+F0009,BANK_ACCOUNT_SHARED_WITH_FRAUD_RING,critical,Supplier,S004,The same settlement account is shared with a fraudulent supplier.,"bank_account_id=B_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C010')]"
+F0010,BANK_ACCOUNT_SHARED_WITH_FRAUD_RING,critical,Supplier,S013,The same settlement account is shared with a fraudulent supplier.,"bank_account_id=B_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C010')]"
+F0011,BANK_ACCOUNT_SHARED_WITH_FRAUD_RING,high,Carrier,C010,The same settlement account is shared with a fraudulent supplier.,"bank_account_id=B_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C010')]"
+F0012,CONTACT_REUSED_ACROSS_OPERATORS,medium,Supplier,S004,The same operational contact is reused by multiple independent operators.,"contact_id=C_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C003'), ('Carrier', 'C010')]"
+F0013,CONTACT_REUSED_ACROSS_OPERATORS,medium,Supplier,S013,The same operational contact is reused by multiple independent operators.,"contact_id=C_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C003'), ('Carrier', 'C010')]"
+F0014,CONTACT_REUSED_ACROSS_OPERATORS,medium,Carrier,C003,The same operational contact is reused by multiple independent operators.,"contact_id=C_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C003'), ('Carrier', 'C010')]"
+F0015,CONTACT_REUSED_ACROSS_OPERATORS,medium,Carrier,C010,The same operational contact is reused by multiple independent operators.,"contact_id=C_SHARED_RING; linked_entities=[('Supplier', 'S004'), ('Supplier', 'S013'), ('Carrier', 'C003'), ('Carrier', 'C010')]"
+F0016,IMPOSSIBLE_TRAVEL_TIME,high,Shipment,SH0023,Observed route duration implies unrealistic average speed for heavy steel logistics.,route_km=514.9; duration_hours=2.45; avg_speed=209.97
+F0017,IMPOSSIBLE_TRAVEL_TIME,high,Shipment,SH0068,Observed route duration implies unrealistic average speed for heavy steel logistics.,route_km=204.0; duration_hours=1.50; avg_speed=136.00
+F0018,IMPOSSIBLE_TRAVEL_TIME,high,Shipment,SH0144,Observed route duration implies unrealistic average speed for heavy steel logistics.,route_km=514.9; duration_hours=2.43; avg_speed=211.84
+F0019,IMPOSSIBLE_TRAVEL_TIME,high,Shipment,SH0220,Observed route duration implies unrealistic average speed for heavy steel logistics.,route_km=118.1; duration_hours=1.50; avg_speed=78.73
+F0020,NEW_SUPPLIER_HIGH_VALUE_SURGE,high,Supplier,S013,Recently created supplier ramped into unusually high delivered value in the first 30 days.,first_30_day_value_brl=307272.52; shipment_count=5
+F0021,OVERLAPPING_SHIPMENTS,high,Driver,D042,Entity appears on overlapping deliveries that cannot happen simultaneously.,"shipments=['SH0716', 'SH0715']"
+F0022,OVERLAPPING_SHIPMENTS,high,Driver,D005,Entity appears on overlapping deliveries that cannot happen simultaneously.,"shipments=['SH0714', 'SH0713']"
+F0023,OVERLAPPING_SHIPMENTS,critical,Truck,T020,Entity appears on overlapping deliveries that cannot happen simultaneously.,"shipments=['SH0716', 'SH0715']"
+F0024,OVERLAPPING_SHIPMENTS,critical,Truck,T011,Entity appears on overlapping deliveries that cannot happen simultaneously.,"shipments=['SH0714', 'SH0713']"
+F0025,RISKY_COMPONENT_EXPOSURE,medium,Carrier,C003,Entity belongs to the same shared-resource component as a confirmed fraudulent supplier.,"component_size=9; fraud_anchors=['Supplier:S004', 'Supplier:S013']"
+F0026,RISKY_COMPONENT_EXPOSURE,medium,Carrier,C010,Entity belongs to the same shared-resource component as a confirmed fraudulent supplier.,"component_size=9; fraud_anchors=['Supplier:S004', 'Supplier:S013']"

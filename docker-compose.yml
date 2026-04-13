@@ -1,0 +1,13 @@
+services:
+  memgraph:
+    image: memgraph/memgraph-platform:latest
+    container_name: fraud-graph-memgraph
+    restart: unless-stopped
+    ports:
+      - "7687:7687"
+      - "3000:3000"
+    volumes:
+      - ./data/memgraph/data:/var/lib/memgraph
+      - ./data/memgraph/logs:/var/log/memgraph
+      - ./data/memgraph/etc:/etc/memgraph
+

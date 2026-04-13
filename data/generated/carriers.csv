@@ -1,0 +1,13 @@
+carrier_id,name,tax_id,fleet_size,status,city,state
+C001,Rota de Aco Transportes,98106172387040,45,ACTIVE,Belo Horizonte,MG
+C002,Eixo Sul Cargas,44958061607158,56,ACTIVE,Linhares,ES
+C003,Serra Forte Logistica,74919215029346,58,UNDER_REVIEW,Vitoria,ES
+C004,Ponteio Rodoviario,64939869235357,28,ACTIVE,Betim,MG
+C005,Malha Bruta Transportes,37656903130404,63,ACTIVE,Betim,MG
+C006,Via Forno Express,80085952599593,60,ACTIVE,Contagem,MG
+C007,Estrada Real Carrier,78279002666143,20,ACTIVE,Sete Lagoas,MG
+C008,Nordeste Patio e Carga,36547712137341,24,ACTIVE,Betim,MG
+C009,Carga Patio Integrada,07428331051035,57,ACTIVE,Betim,MG
+C010,Nucleo Pesado Transportes,99907076658879,64,UNDER_REVIEW,Linhares,ES
+C011,Linha Quente Fretes,00119249602425,61,ACTIVE,Linhares,ES
+C012,Planalto Roll-On,74632996478408,55,ACTIVE,Contagem,MG

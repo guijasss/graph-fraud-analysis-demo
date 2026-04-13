@@ -1,0 +1,29 @@
+bank_account_id,bank_name,branch_code,account_number_masked,pix_key
+B_SHARED_RING,Banco do Brasil,3381,0112233-9,financeiro.patio7@pix.br
+B_S001,Banco do Brasil,6065,7873195-1,financeiro.s001@pix.br
+B_S002,Banco do Brasil,4503,5170308-8,financeiro.s002@pix.br
+B_S003,Bradesco,1159,1849358-5,financeiro.s003@pix.br
+B_S005,Banco do Brasil,9882,2428638-8,financeiro.s005@pix.br
+B_S006,Santander,6214,4167529-5,financeiro.s006@pix.br
+B_S007,Sicoob,2728,9779623-0,financeiro.s007@pix.br
+B_S008,Bradesco,4461,1869091-4,financeiro.s008@pix.br
+B_S009,Itau,9826,5401309-4,financeiro.s009@pix.br
+B_S010,Santander,3042,5277380-3,financeiro.s010@pix.br
+B_S011,Itau,9762,6320049-7,financeiro.s011@pix.br
+B_S012,Banco do Brasil,3005,6620372-7,financeiro.s012@pix.br
+B_S014,Banco do Brasil,1576,2008048-5,financeiro.s014@pix.br
+B_S015,Sicoob,8932,8410729-1,financeiro.s015@pix.br
+B_S016,Itau,9138,1508368-4,financeiro.s016@pix.br
+B_S017,Banco do Brasil,9789,5780386-8,financeiro.s017@pix.br
+B_S018,Bradesco,9496,3497671-6,financeiro.s018@pix.br
+BC_C001,Itau,8799,4696947-4,repasse.c001@pix.br
+BC_C002,Banco do Brasil,8982,2562579-8,repasse.c002@pix.br
+BC_C003,Santander,1923,9208936-8,repasse.c003@pix.br
+BC_C004,Sicoob,2621,4439135-8,repasse.c004@pix.br
+BC_C005,Santander,7329,1768700-8,repasse.c005@pix.br
+BC_C006,Santander,2812,3152297-0,repasse.c006@pix.br
+BC_C007,Sicoob,8665,6488363-2,repasse.c007@pix.br
+BC_C008,Bradesco,8388,5377577-8,repasse.c008@pix.br
+BC_C009,Itau,9293,3935600-2,repasse.c009@pix.br
+BC_C011,Bradesco,6235,9200344-3,repasse.c011@pix.br
+BC_C012,Bradesco,1612,1081009-4,repasse.c012@pix.br

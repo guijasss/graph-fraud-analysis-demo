@@ -1,0 +1,28 @@
+contact_id,contact_name,phone,email
+C_SHARED_RING,Central Operacional Patio 7,+55-31-920000999,operacao@patio7-log.com.br
+C_S001,Minas Ferro Gusa Operacoes,+55-31-920000001,minas.ferro.gusa@operacoes.com.br
+C_S002,Pedra Norte Mineracao Operacoes,+55-31-920000002,pedra.norte.mineracao@log.br
+C_S003,Vale da Escoria Industrial Operacoes,+55-31-920000003,vale.da.escoria.industrial@supply.com.br
+C_S005,Ribeira Carbono Operacoes,+55-31-920000005,ribeira.carbono@industrial.com.br
+C_S006,Metal Sul Insumos Operacoes,+55-31-920000006,metal.sul.insumos@log.br
+C_S007,EcoForno Refratarios Operacoes,+55-31-920000007,ecoforno.refratarios@operacoes.com.br
+C_S008,Ponte Alta Logistica de Patio Operacoes,+55-31-920000008,ponte.alta.logistica.de.patio@supply.com.br
+C_S009,Alfa Coque e Redutores Operacoes,+55-31-920000009,alfa.coque.e.redutores@operacoes.com.br
+C_S010,Candeias Materiais Siderurgicos Operacoes,+55-31-920000010,candeias.materiais.siderurgicos@supply.com.br
+C_S011,Boreal Agregados Operacoes,+55-31-920000011,boreal.agregados@log.br
+C_S012,Nova Lima Fundentes Operacoes,+55-31-920000012,nova.lima.fundentes@supply.com.br
+C_S014,Mantiqueira Fundicao e Carga Operacoes,+55-31-920000014,mantiqueira.fundicao.e.carga@supply.com.br
+C_S015,Cedro Recuperadora Operacoes,+55-31-920000015,cedro.recuperadora@log.br
+C_S016,Horizonte Industrial de Gusa Operacoes,+55-31-920000016,horizonte.industrial.de.gusa@operacoes.com.br
+C_S017,Vetor Sinter Feed Operacoes,+55-31-920000017,vetor.sinter.feed@operacoes.com.br
+C_S018,Atlas Fluxantes Operacoes,+55-31-920000018,atlas.fluxantes@operacoes.com.br
+CNT_C001,Rota de Aco Transportes Torre de Controle,+55-31-920000101,rota.de.aco.transportes@transportes.com.br
+CNT_C002,Eixo Sul Cargas Torre de Controle,+55-31-920000102,eixo.sul.cargas@transportes.com.br
+CNT_C004,Ponteio Rodoviario Torre de Controle,+55-31-920000104,ponteio.rodoviario@transportes.com.br
+CNT_C005,Malha Bruta Transportes Torre de Controle,+55-31-920000105,malha.bruta.transportes@transportes.com.br
+CNT_C006,Via Forno Express Torre de Controle,+55-31-920000106,via.forno.express@transportes.com.br
+CNT_C007,Estrada Real Carrier Torre de Controle,+55-31-920000107,estrada.real.carrier@transportes.com.br
+CNT_C008,Nordeste Patio e Carga Torre de Controle,+55-31-920000108,nordeste.patio.e.carga@transportes.com.br
+CNT_C009,Carga Patio Integrada Torre de Controle,+55-31-920000109,carga.patio.integrada@transportes.com.br
+CNT_C011,Linha Quente Fretes Torre de Controle,+55-31-920000111,linha.quente.fretes@transportes.com.br
+CNT_C012,Planalto Roll-On Torre de Controle,+55-31-920000112,planalto.roll-on@transportes.com.br

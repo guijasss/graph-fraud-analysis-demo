@@ -1,0 +1,19 @@
+supplier_id,name,supplier_type,tax_id,created_at,status,is_fraudulent,risk_tier,city,state
+S001,Minas Ferro Gusa,refractory_vendor,64856280232883,2025-04-01,ACTIVE,false,low,Sete Lagoas,MG
+S002,Pedra Norte Mineracao,scrap_yard,68506590507590,2022-09-29,ACTIVE,false,medium,Nova Era,MG
+S003,Vale da Escoria Industrial,ore_processor,43988824455251,2025-01-27,ACTIVE,false,low,Congonhas,MG
+S004,Rotor Comercial de Sucata,flux_supplier,70344170998267,2022-10-13,SUSPENDED,true,high,Belo Horizonte,MG
+S005,Ribeira Carbono,flux_supplier,21308455026144,2024-05-16,ACTIVE,false,low,Divinopolis,MG
+S006,Metal Sul Insumos,flux_supplier,92407967386871,2024-02-21,ACTIVE,false,medium,Betim,MG
+S007,EcoForno Refratarios,refractory_vendor,05928395523465,2022-02-28,ACTIVE,false,medium,Belo Horizonte,MG
+S008,Ponte Alta Logistica de Patio,scrap_yard,77782887704420,2022-03-04,ACTIVE,false,medium,Betim,MG
+S009,Alfa Coque e Redutores,ore_processor,01749310783061,2022-07-01,ACTIVE,false,medium,Sete Lagoas,MG
+S010,Candeias Materiais Siderurgicos,refractory_vendor,60851045515283,2023-06-15,ACTIVE,false,medium,Congonhas,MG
+S011,Boreal Agregados,scrap_yard,75238924167868,2023-01-16,ACTIVE,false,low,Sete Lagoas,MG
+S012,Nova Lima Fundentes,scrap_yard,22368587824374,2023-02-13,ACTIVE,false,low,Contagem,MG
+S013,Triangulo Minerio Processado,ore_processor,86321414575224,2025-12-14,SUSPENDED,true,high,Sete Lagoas,MG
+S014,Mantiqueira Fundicao e Carga,scrap_yard,61433385664146,2023-04-02,ACTIVE,false,low,Contagem,MG
+S015,Cedro Recuperadora,flux_supplier,47263335336173,2023-02-19,ACTIVE,false,low,Timoteo,MG
+S016,Horizonte Industrial de Gusa,refractory_vendor,36675356327071,2024-01-30,ACTIVE,false,low,Joao Monlevade,MG
+S017,Vetor Sinter Feed,scrap_yard,42014701494846,2024-09-04,ACTIVE,false,low,Timoteo,MG
+S018,Atlas Fluxantes,flux_supplier,95738105577575,2025-02-02,ACTIVE,false,low,Sete Lagoas,MG

@@ -1,0 +1,33 @@
+address_id,label,street,district,city,state,postal_code,latitude,longitude
+A_M001,Usina Araguaia Gate Complex,Rodovia Industrial 634,Distrito Metalurgico,Volta Redonda,RJ,84285-000,-22.5201,-44.1047
+A_M002,Siderurgica Serra Azul Gate Complex,Rodovia Industrial 926,Distrito Metalurgico,Ouro Branco,MG,69770-000,-20.5235,-43.6949
+A_M003,Complexo Tubarao Gate Complex,Rodovia Industrial 474,Distrito Metalurgico,Serra,ES,67961-000,-20.1286,-40.3078
+A_M004,Usina Vale do Aco Gate Complex,Rodovia Industrial 278,Distrito Metalurgico,Ipatinga,MG,66474-000,-19.4706,-42.5476
+A_SHARED_RING,Galpao Compartilhado 7,Avenida do Patio 777,Distrito Industrial,Betim,MG,32600-700,-19.967,-44.1983
+A_S001,Minas Ferro Gusa Yard,Rua Industrial 348,Zona de Carga,Sete Lagoas,MG,38846-000,-19.4658,-44.2467
+A_S002,Pedra Norte Mineracao Yard,Rua Industrial 898,Zona de Carga,Nova Era,MG,36643-000,-19.75,-43.0333
+A_S003,Vale da Escoria Industrial Yard,Rua Industrial 940,Zona de Carga,Congonhas,MG,39419-000,-20.5051,-43.8578
+A_S005,Ribeira Carbono Yard,Rua Industrial 683,Zona de Carga,Divinopolis,MG,36613-000,-20.1389,-44.8839
+A_S006,Metal Sul Insumos Yard,Rua Industrial 480,Zona de Carga,Betim,MG,33582-000,-19.967,-44.1983
+A_S007,EcoForno Refratarios Yard,Rua Industrial 469,Zona de Carga,Belo Horizonte,MG,39691-000,-19.9167,-43.9345
+A_S008,Ponte Alta Logistica de Patio Yard,Rua Industrial 856,Zona de Carga,Betim,MG,37657-000,-19.967,-44.1983
+A_S009,Alfa Coque e Redutores Yard,Rua Industrial 448,Zona de Carga,Sete Lagoas,MG,30955-000,-19.4658,-44.2467
+A_S010,Candeias Materiais Siderurgicos Yard,Rua Industrial 955,Zona de Carga,Congonhas,MG,38101-000,-20.5051,-43.8578
+A_S011,Boreal Agregados Yard,Rua Industrial 628,Zona de Carga,Sete Lagoas,MG,32525-000,-19.4658,-44.2467
+A_S012,Nova Lima Fundentes Yard,Rua Industrial 524,Zona de Carga,Contagem,MG,33129-000,-19.9317,-44.0539
+A_S014,Mantiqueira Fundicao e Carga Yard,Rua Industrial 940,Zona de Carga,Contagem,MG,33332-000,-19.9317,-44.0539
+A_S015,Cedro Recuperadora Yard,Rua Industrial 373,Zona de Carga,Timoteo,MG,38202-000,-19.5828,-42.6446
+A_S016,Horizonte Industrial de Gusa Yard,Rua Industrial 426,Zona de Carga,Joao Monlevade,MG,37888-000,-19.8126,-43.1734
+A_S017,Vetor Sinter Feed Yard,Rua Industrial 539,Zona de Carga,Timoteo,MG,34313-000,-19.5828,-42.6446
+A_S018,Atlas Fluxantes Yard,Rua Industrial 234,Zona de Carga,Sete Lagoas,MG,30128-000,-19.4658,-44.2467
+A_C001,Rota de Aco Transportes Garage,Avenida do Transporte 118,Distrito Rodoviario,Belo Horizonte,MG,42603-000,-19.9167,-43.9345
+A_C002,Eixo Sul Cargas Garage,Avenida do Transporte 341,Distrito Rodoviario,Linhares,ES,90191-000,-19.3911,-40.0722
+A_C003,Serra Forte Logistica Garage,Avenida do Transporte 97,Distrito Rodoviario,Vitoria,ES,44147-000,-20.3155,-40.3128
+A_C004,Ponteio Rodoviario Garage,Avenida do Transporte 819,Distrito Rodoviario,Betim,MG,57658-000,-19.967,-44.1983
+A_C005,Malha Bruta Transportes Garage,Avenida do Transporte 739,Distrito Rodoviario,Betim,MG,77413-000,-19.967,-44.1983
+A_C006,Via Forno Express Garage,Avenida do Transporte 282,Distrito Rodoviario,Contagem,MG,88005-000,-19.9317,-44.0539
+A_C007,Estrada Real Carrier Garage,Avenida do Transporte 154,Distrito Rodoviario,Sete Lagoas,MG,32373-000,-19.4658,-44.2467
+A_C008,Nordeste Patio e Carga Garage,Avenida do Transporte 539,Distrito Rodoviario,Betim,MG,63781-000,-19.967,-44.1983
+A_C009,Carga Patio Integrada Garage,Avenida do Transporte 344,Distrito Rodoviario,Betim,MG,59800-000,-19.967,-44.1983
+A_C011,Linha Quente Fretes Garage,Avenida do Transporte 771,Distrito Rodoviario,Linhares,ES,51444-000,-19.3911,-40.0722
+A_C012,Planalto Roll-On Garage,Avenida do Transporte 348,Distrito Rodoviario,Contagem,MG,47458-000,-19.9317,-44.0539
